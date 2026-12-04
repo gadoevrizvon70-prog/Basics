@@ -12,6 +12,17 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Authentication setup
+
+UNIVERSE uses Supabase Auth with cookie-based sessions via `@supabase/ssr`.
+
+1. Create a Supabase project with help from a parent or guardian if needed.
+2. In the Supabase project settings, copy the Project URL and publishable key.
+3. Add them as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in your local `.env.local` or hosting environment.
+4. Configure the allowed site URL and email confirmation redirect to your deployed app's `/login` page.
+
+The publishable key is intended for browser use. Never put a Supabase secret/service-role key in browser code or a `NEXT_PUBLIC_` variable. Supabase Auth manages passwords; this app does not store raw passwords.
+
 ## AI chat API keys
 
 The chat route reads provider keys on the server only:
