@@ -1,0 +1,10 @@
+{
+  "name": "UNIVERSE",
+  "short_name": "UNIVERSE",
+  "description": "Your AI workspace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080a12",
+  "theme_color": "#080a12",
+  "icons": []
+}
