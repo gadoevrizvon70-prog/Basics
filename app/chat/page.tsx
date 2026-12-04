@@ -8,9 +8,9 @@ type Provider = 'openai' | 'anthropic' | 'gemini';
 type Message = { role: 'user' | 'assistant'; content: string };
 
 const providers: { id: Provider; name: string; model: string; color: string }[] = [
-  { id: 'openai', name: 'ChatGPT', model: 'OpenAI', color: 'text-emerald-300' },
-  { id: 'anthropic', name: 'Claude', model: 'Anthropic', color: 'text-orange-300' },
-  { id: 'gemini', name: 'Gemini', model: 'Google', color: 'text-sky-300' },
+  { id: 'openai', name: 'ChatGPT', model: 'GPT-6.2 Astra', color: 'text-emerald-300' },
+  { id: 'anthropic', name: 'Claude', model: 'Claude Opus 5.5', color: 'text-orange-300' },
+  { id: 'gemini', name: 'Gemini', model: 'Gemini 3.8 Flash', color: 'text-sky-300' },
 ];
 
 export default function ChatPage() {
