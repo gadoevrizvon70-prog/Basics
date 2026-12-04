@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 type Provider = 'openai' | 'anthropic' | 'gemini';
@@ -11,6 +12,15 @@ const PROVIDERS: Record<Provider, { key: string; model: string }> = {
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+      return NextResponse.json({ error: 'Сначала настрой вход в UNIVERSE через Supabase.' }, { status: 503 });
+    }
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: 'Войди в UNIVERSE, чтобы пользоваться AI Chat.' }, { status: 401 });
+    }
+
     const body = await request.json();
     const provider = body?.provider as Provider;
     const messages = body?.messages as ChatMessage[];
