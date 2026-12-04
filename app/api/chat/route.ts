@@ -6,7 +6,7 @@ type Provider = 'openai' | 'anthropic' | 'gemini';
 const PROVIDERS: Record<Provider, { key: string; model: string }> = {
   openai: { key: 'OPENAI_API_KEY', model: process.env.OPENAI_MODEL || 'gpt-6.2-astra' },
   anthropic: { key: 'ANTHROPIC_API_KEY', model: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5' },
-  gemini: { key: 'GEMINI_API_KEY', model: process.env.GEMINI_MODEL || 'gemini-2.5-flash' },
+  gemini: { key: 'GEMINI_API_KEY', model: process.env.GEMINI_MODEL || 'gemini-3.8-flash' },
 };
 
 export async function POST(request: Request) {
