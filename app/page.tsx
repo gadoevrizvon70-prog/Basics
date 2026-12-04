@@ -40,7 +40,7 @@ export default function Home() {
           <header className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 lg:hidden"><span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-400 to-indigo-700"><Sparkles size={19}/></span><span className="font-semibold tracking-[.16em]">UNIVERSE</span></div>
             <div className="hidden text-sm text-slate-400 sm:block">Saturday, December 5 <span className="mx-2 text-slate-700">/</span> <span className="text-slate-300">Your creative command center</span></div>
-            <div className="ml-auto flex items-center gap-3"><button aria-label="Search" className="grid h-10 w-10 place-items-center rounded-xl border border-white/[.08] bg-white/[.03] text-slate-400 hover:text-white"><Search size={17}/></button><div className="grid h-10 w-10 place-items-center rounded-full border border-violet-300/30 bg-violet-400/15 text-xs font-semibold text-violet-200">U</div></div>
+            <div className="ml-auto flex items-center gap-3"><button aria-label="Search" className="grid h-10 w-10 place-items-center rounded-xl border border-white/[.08] bg-white/[.03] text-slate-400 hover:text-white"><Search size={17}/></button><a href="/login" className="rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 py-2.5 text-xs font-medium text-violet-200 transition hover:bg-violet-400/20">Sign in</a></div>
           </header>
 
           <div className="mx-auto mt-14 max-w-4xl text-center sm:mt-20">
