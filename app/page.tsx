@@ -3,7 +3,7 @@ import { ArrowUpRight, AudioLines, Blocks, Bot, Code2, Compass, Film, Image as I
 const toneClasses: Record<string, string> = { violet: 'bg-violet-400/10 text-violet-300', pink: 'bg-pink-400/10 text-pink-300', blue: 'bg-blue-400/10 text-blue-300', green: 'bg-green-400/10 text-green-300', orange: 'bg-orange-400/10 text-orange-300', cyan: 'bg-cyan-400/10 text-cyan-300' };
 
 const tools = [
-  { name: 'AI Chat', detail: 'Talk to leading AI models', icon: MessageSquare, tag: 'POPULAR', tone: 'violet' },
+  { name: 'AI Chat', detail: 'Talk to leading AI models', icon: MessageSquare, tag: 'POPULAR', tone: 'violet', href: '/chat' },
   { name: 'AI Image', detail: 'Create visuals from ideas', icon: ImageIcon, tag: 'CREATE', tone: 'pink' },
   { name: 'AI Video', detail: 'Bring stories to life', icon: Film, tag: 'CREATE', tone: 'blue' },
   { name: 'AI Voice', detail: 'Speech and voice studio', icon: AudioLines, tag: 'AUDIO', tone: 'green' },
@@ -56,7 +56,7 @@ export default function Home() {
           <div id="tools" className="mx-auto mt-20 max-w-5xl">
             <div className="mb-5 flex items-end justify-between"><div><p className="text-[10px] font-semibold tracking-[.22em] text-violet-300">THE TOOLKIT</p><h2 className="mt-2 text-xl font-semibold tracking-tight">Explore AI tools</h2></div><span className="text-xs text-slate-500">01 / 06</span></div>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {tools.map(({name,detail,icon:Icon,tag,tone}) => <a key={name} href="#coming-soon" className="group rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition duration-200 hover:-translate-y-1 hover:border-violet-300/30 hover:bg-white/[.05]"><div className="flex items-start justify-between"><span className={`grid h-11 w-11 place-items-center rounded-xl ${toneClasses[tone]}`}><Icon size={20}/></span><span className="rounded-full border border-white/[.08] px-2 py-1 text-[9px] tracking-[.15em] text-slate-500">{tag}</span></div><h3 className="mt-5 text-sm font-semibold">{name}</h3><p className="mt-1 text-xs text-slate-500">{detail}</p><div className="mt-5 flex items-center justify-between text-xs text-slate-500"><span>Explore tool</span><ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300"/></div></a>)}
+              {tools.map(({name,detail,icon:Icon,tag,tone,href}) => <a key={name} href={href || '#coming-soon'} className="group rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition duration-200 hover:-translate-y-1 hover:border-violet-300/30 hover:bg-white/[.05]"><div className="flex items-start justify-between"><span className={`grid h-11 w-11 place-items-center rounded-xl ${toneClasses[tone]}`}><Icon size={20}/></span><span className="rounded-full border border-white/[.08] px-2 py-1 text-[9px] tracking-[.15em] text-slate-500">{tag}</span></div><h3 className="mt-5 text-sm font-semibold">{name}</h3><p className="mt-1 text-xs text-slate-500">{detail}</p><div className="mt-5 flex items-center justify-between text-xs text-slate-500"><span>Explore tool</span><ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300"/></div></a>)}
             </div>
           </div>
 
