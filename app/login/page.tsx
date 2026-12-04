@@ -13,6 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const supabaseReady = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const [error, setError] = useState('');
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -72,6 +73,7 @@ export default function LoginPage() {
           <button type="button" onClick={() => { setMode('signup'); setError(''); setNotice(''); }} className={`rounded-lg py-2.5 text-xs transition ${mode === 'signup' ? 'bg-white/10 text-white' : 'text-slate-500 hover:text-white'}`}>Регистрация</button>
         </div>
 
+        {!supabaseReady && <p role="status" className="mb-4 rounded-xl border border-amber-300/20 bg-amber-300/[.06] px-3 py-3 text-xs leading-5 text-amber-100">Вход ещё не настроен. Сначала добавьте URL проекта Supabase и publishable key в переменные окружения.</p>}
         <form onSubmit={submit} className="space-y-4">
           <label className="block">
             <span className="mb-2 block text-xs text-slate-400">Электронная почта</span>
@@ -83,7 +85,7 @@ export default function LoginPage() {
           </label>
           {notice && <p role="status" className="rounded-xl border border-emerald-300/20 bg-emerald-300/[.06] px-3 py-3 text-xs leading-5 text-emerald-200">{notice}</p>}
           {error && <p role="alert" className="rounded-xl border border-rose-300/20 bg-rose-300/[.06] px-3 py-3 text-xs leading-5 text-rose-200">{error}</p>}
-          <button type="submit" disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 text-sm font-medium transition hover:brightness-110 disabled:opacity-50">{busy && <LoaderCircle size={16} className="animate-spin"/>}{mode === 'login' ? 'Войти в UNIVERSE' : 'Создать аккаунт'}</button>
+          <button type="submit" disabled={busy || !supabaseReady} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 text-sm font-medium transition hover:brightness-110 disabled:opacity-50">{busy && <LoaderCircle size={16} className="animate-spin"/>}{mode === 'login' ? 'Войти в UNIVERSE' : 'Создать аккаунт'}</button>
         </form>
         <p className="mt-6 text-center text-[10px] leading-5 text-slate-600">Используя аккаунт, соблюдай правила сервиса и не делись паролем. Для настройки аккаунта и подтверждения почты при необходимости попроси помощи у родителя или опекуна.</p>
       </section>
